@@ -5,16 +5,16 @@ type Dictionary = Record<string, Record<Language, string>>;
 export const translations: Dictionary = {
   // Navigation
   'nav.nexus': { zh: '观测站', en: 'Nexus' },
-  'nav.archives': { zh: '诡异图鉴', en: 'Entity Codex' },
+  'nav.archives': { zh: '灵异图鉴', en: 'Entity Codex' },
   'nav.events': { zh: '事件记录', en: 'Case Files' },
-  'nav.forum': { zh: '诡异见闻', en: 'Paranormal Sightings' }, // Renamed from Paranormal Forum
+  'nav.forum': { zh: '灵异见闻', en: 'Sightings' }, 
   'nav.oracle': { zh: '全知者', en: 'Oracle' },
   'nav.audio.on': { zh: '静音', en: 'Mute' },
   'nav.audio.off': { zh: '播放', en: 'Play' },
 
   // Dashboard (Nexus)
-  'dash.title': { zh: '全球诡异论坛', en: 'GLOBAL PARANORMAL FORUM' },
-  'dash.subtitle': { zh: '警告：未经授权访问机密档案将被处以模因抹除刑罚。', en: 'WARNING: UNAUTHORIZED ACCESS TO CLASSIFIED ARCHIVES IS PUNISHABLE BY MEMETIC ERASURE.' },
+  'dash.title': { zh: '全球灵异论坛', en: 'GLOBAL SUPERNATURAL FORUM' },
+  'dash.subtitle': { zh: '警告：未经授权访问机密档案将被处以灵体抹除刑罚。', en: 'WARNING: UNAUTHORIZED ACCESS TO CLASSIFIED ARCHIVES IS PUNISHABLE BY SPIRITUAL ERASURE.' },
   'dash.status': { zh: '系统状态：在线', en: 'SYSTEM STATUS: ONLINE' },
   'dash.stat.sanity': { zh: '理智指数', en: 'SANITY INDEX' },
   'dash.stat.rifts': { zh: '活跃裂隙', en: 'ACTIVE RIFTS' },
@@ -22,21 +22,20 @@ export const translations: Dictionary = {
   'dash.stat.containment': { zh: '收容效率', en: 'CONTAINMENT' },
   'dash.alerts.title': { zh: '时间记录 / 紧急警报', en: 'TIME RECORD / URGENT ALERTS' },
   'dash.quote': { zh: '“我们在黑暗中消亡，为了让你们生活在光明中。”', en: '"We die in the dark so you can live in the light."' },
-  'dash.credit': { zh: '制作是wh.q.', en: 'Created by wh.q.' },
+  'dash.credit': { zh: '作者 叶真', en: 'Author wh.q' },
   
-  // Dashboard Alerts (Localized)
+  // Dashboard Alerts (Localized fallback)
   'dash.alert.1.text': { zh: '第7区收容失效。严禁注视阴影。', en: 'Breach detected in Sector-7. Avoid looking at shadows.' },
-  'dash.alert.2.text': { zh: '拦截到“哭泣电台”信号。请勿收听。', en: '"The Weeping Radio" signal intercepted. Do not listen.' },
-  'dash.alert.3.text': { zh: '每月现实稳定锚维护计划。', en: 'Monthly reality anchor maintenance scheduled.' },
-  'dash.alert.4.text': { zh: '第9区检测到4级认知危害污染。', en: 'Level 4 cognitive hazard contamination detected in Sector 9.' },
-  'dash.alert.5.text': { zh: '未授权的位面重叠现象。', en: 'Unauthorized dimensional overlap phenomenon.' },
-
+  
   // Dashboard Omen
   'dash.omen.title': { zh: '每日吉凶', en: 'DAILY OMEN' },
+  'dash.omen.stability': { zh: '现实稳定度', en: 'REALITY STABILITY' },
+  'dash.omen.location': { zh: '第4区', en: 'Sector 4' },
+  'dash.omen.level': { zh: '3级', en: 'Level 3' },
   
   // Archives
-  'arch.title': { zh: '实体图鉴_数据库', en: 'ENTITY_CODEX_DB' },
-  'arch.subtitle': { zh: '收录自过往事件的异常实体档案', en: 'Anomalous entities compiled from past events' },
+  'arch.title': { zh: '灵异图鉴_数据库', en: 'ENTITY_CODEX_DB' },
+  'arch.subtitle': { zh: '收录自过往事件的灵异实体档案', en: 'Supernatural entities compiled from past events' },
   'arch.filter.all': { zh: '所有起源', en: 'All Origins' },
   'arch.btn.discovery': { zh: '探索新实体', en: 'Discovery' },
   'arch.btn.loading': { zh: '下载中...', en: 'DOWNLOADING...' },
@@ -44,8 +43,8 @@ export const translations: Dictionary = {
   'arch.accessing': { zh: '正在访问加密数据...', en: 'ACCESSING SECURE DATA...' },
 
   // Events
-  'events.title': { zh: '异常事件记录', en: 'PARANORMAL CASE FILES' },
-  'events.subtitle': { zh: '“诡异的规则只能通过人用生命去探索，知道了规则就能存活。”', en: '"The rules of the paranormal are written in blood; knowing them is the only way to survive."' },
+  'events.title': { zh: '灵异事件记录', en: 'SUPERNATURAL CASE FILES' },
+  'events.subtitle': { zh: '“诡异的规则只能通过人用生命去探索，知道了规则就能存活。”', en: '"The rules of the supernatural are written in blood; knowing them is the only way to survive."' },
   'events.load_new': { zh: '获取最新事件报告', en: 'Fetch New Reports' },
   'events.status.ongoing': { zh: '进行中', en: 'ONGOING' },
   'events.status.contained': { zh: '已收容', en: 'CONTAINED' },
@@ -62,7 +61,7 @@ export const translations: Dictionary = {
   'entity.containment': { zh: '收容措施', en: 'Containment' },
 
   // Forum
-  'forum.title': { zh: '诡异见闻', en: 'PARANORMAL SIGHTINGS' },
+  'forum.title': { zh: '灵异见闻', en: 'SUPERNATURAL SIGHTINGS' },
   'forum.new_thread': { zh: '发布新帖', en: 'New Thread' },
   'forum.back': { zh: '返回列表', en: 'Back to List' },
   'forum.cat.all': { zh: '全部', en: 'All' },
@@ -85,8 +84,8 @@ export const translations: Dictionary = {
   // Oracle
   'oracle.title': { zh: '全知者接口_V2.1', en: 'ORACLE_INTERFACE_V2.1' },
   'oracle.intro': { 
-    zh: '你好，调查员。我是全知者。正在访问全球诡异数据库... 你想查询什么？', 
-    en: 'Greetings, Investigator. I am the Oracle. Accessing global paranormal database... What do you seek?' 
+    zh: '你好，调查员。我是全知者。正在访问全球灵异数据库... 你想查询什么？', 
+    en: 'Greetings, Investigator. I am the Oracle. Accessing global supernatural database... What do you seek?' 
   },
   'oracle.placeholder': { zh: '向数据库提问...', en: 'Query the database...' },
   'oracle.loading': { zh: '正在链接虚空...', en: 'Linking to the Void...' },

@@ -6,7 +6,7 @@ import { useApp } from '../contexts/AppContext';
 import { t } from '../utils/translations';
 
 // Helper for LocalStorage
-const STORAGE_KEY = 'gpf_local_events_data_v2';
+const STORAGE_KEY_PREFIX = 'gpf_local_events_data_v3_';
 
 interface LocalEventData extends ParanormalEvent {
   likes: number;
@@ -21,28 +21,33 @@ export const Events: React.FC = () => {
   const { language } = useApp();
 
   // Initialize data from local storage or generate default
+  // Reloads when language changes to ensure content matches locale
   useEffect(() => {
     const initData = async () => {
       setLoading(true);
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const storageKey = `${STORAGE_KEY_PREFIX}${language}`;
+      const saved = localStorage.getItem(storageKey);
+      
       if (saved) {
         setEvents(JSON.parse(saved));
       } else {
-        await loadMoreEvents(5); // Load more initial data as requested
+        await loadMoreEvents(5, true); 
       }
       setLoading(false);
     };
     initData();
-  }, []); // Only run on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language]); 
 
   // Save to local storage whenever events change
   useEffect(() => {
     if (events.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+      const storageKey = `${STORAGE_KEY_PREFIX}${language}`;
+      localStorage.setItem(storageKey, JSON.stringify(events));
     }
-  }, [events]);
+  }, [events, language]);
 
-  const loadMoreEvents = async (count: number = 3) => {
+  const loadMoreEvents = async (count: number = 3, reset: boolean = false) => {
     setLoading(true);
     const promises = Array(count).fill(0).map(() => generateParanormalEvent(language));
     const newRawEvents = await Promise.all(promises);
@@ -54,7 +59,7 @@ export const Events: React.FC = () => {
       comments: []
     }));
 
-    setEvents(prev => [...newEvents, ...prev]); // Prepend new events
+    setEvents(prev => reset ? newEvents : [...newEvents, ...prev]); 
     setLoading(false);
   };
 
@@ -125,13 +130,13 @@ export const Events: React.FC = () => {
                      {event.status === 'ONGOING' ? t('events.status.ongoing', language) : (event.status === 'CONTAINED' ? t('events.status.contained', language) : t('events.status.unknown', language))}
                    </span>
                    <span className="flex items-center text-xs text-orange-500 font-mono font-bold">
-                     <Activity size={12} className="mr-1" /> {event.dangerLevel}%
+                     <Activity size={12} className="mr-1" /> {t('entity.danger', language)}: {event.dangerLevel}%
                    </span>
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-neon-purple transition-colors">{event.title}</h3>
                 <div className="flex flex-wrap gap-4 mt-2 text-sm text-gray-500 dark:text-slate-400 font-mono">
-                  <span className="flex items-center gap-1"><Calendar size={14} /> {event.date}</span>
-                  <span className="flex items-center gap-1"><MapPin size={14} /> {event.location}</span>
+                  <span className="flex items-center gap-1"><Calendar size={14} /> <span className="opacity-60 mr-1">{t('events.field.time', language)}:</span> {event.date}</span>
+                  <span className="flex items-center gap-1"><MapPin size={14} /> <span className="opacity-60 mr-1">{t('events.field.location', language)}:</span> {event.location}</span>
                 </div>
               </div>
               

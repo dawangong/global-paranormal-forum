@@ -1,3 +1,4 @@
+
 export type Language = 'zh' | 'en';
 export type Theme = 'dark' | 'light';
 
@@ -22,14 +23,14 @@ export enum OriginType {
 export const getOriginLabel = (origin: OriginType, lang: Language): string => {
   if (lang === 'zh') return origin;
   
-  const map: Record<OriginType, string> = {
-    [OriginType.FOLKLORE]: 'Folklore',
-    [OriginType.COSMIC]: 'Cosmic Horror',
-    [OriginType.DIGITAL]: 'Digital Ghost',
-    [OriginType.BIOLOGICAL]: 'Biological Mutation',
-    [OriginType.CONCEPTUAL]: 'Conceptual Meme'
+  const map: Record<string, string> = {
+    '民间传说': 'Folklore',
+    '宇宙视界': 'Cosmic Horror',
+    '电子幽灵': 'Digital Ghost',
+    '异体变异': 'Biological Mutation',
+    '概念模因': 'Conceptual Meme'
   };
-  return map[origin];
+  return map[origin] || origin;
 };
 
 export const getGradeLabel = (grade: EntityGrade, lang: Language): string => {
